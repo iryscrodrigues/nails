@@ -1,0 +1,389 @@
+/* --- CONFIGURAÇÕES GERAIS --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg-principal: #2a272a;
+    --detalhe-dourado: #ffacd3;
+    --texto-claro: #ffffff;
+    --texto-suave: #dddddd;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--bg-principal);
+    color: var(--texto-claro);
+    line-height: 1.6;
+}
+
+h1, h2, .logo-fonte {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+}
+
+.destaque-cursivo {
+    font-family: 'Ruthie', cursive;
+    font-size: 3.5rem;
+    color: var(--detalhe-dourado);
+    display: block;
+    line-height: 1;
+}
+
+section {
+    padding: 80px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.titulo-secao {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    color: var(--detalhe-dourado);
+    position: relative;
+}
+
+.titulo-secao::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 2px;
+    background: var(--detalhe-dourado);
+    margin: 10px auto 0;
+}
+
+/* --- BOTÃO WHATSAPP FLUTUANTE --- */
+.btn-whatsapp {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #25d366;
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    z-index: 1000;
+    transition: transform 0.3s ease;
+    text-decoration: none;
+}
+
+.btn-whatsapp:hover {
+    transform: scale(1.1);
+}
+
+/* --- MENU DE NAVEGAÇÃO RESPONSIVO --- */
+header {
+    background-color: rgba(42, 39, 42, 0.95);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 999;
+    border-bottom: 1px solid rgba(233, 188, 224, 0.2);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px 20px; /* Reduzido ligeiramente para dar mais espaço */
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.nav-logo img {
+    height: 45px;
+    width: auto;
+    max-width: 1200px;
+    object-fit: contain;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.nav-menu a {
+    color: var(--texto-claro);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.nav-menu a:hover {
+    color: var(--detalhe-dourado);
+}
+
+/* --- REGRAS DE RESPONSIVIDADE (MEDIA QUERIES) --- */
+
+/* Para Tablets e Ecrãs Médios (Até 900px) */
+@media (max-width: 900px) {
+    .carrossel-item {
+        min-width: 50%; /* Mostra 2 fotos por vez em tablets */
+    }
+}
+
+/* Para Telemóveis (Até 768px) */
+@media (max-width: 768px) {
+    .nav-menu { 
+        display: none; /* Esconde o menu de texto para não amassar com a logo */
+    }
+    
+    .nav-container {
+        justify-content: center; /* Centraliza a logo no topo do telemóvel */
+    }
+
+    #home {
+        padding-top: 120px; /* Ajusta o espaçamento do topo no mobile */
+    }
+
+    .logo-central {
+        max-width: 200px; /* Diminui o logótipo central para caber em ecrãs pequenos */
+    }
+
+    .titulo-secao {
+        font-size: 2rem; /* Diminui o tamanho dos títulos das secções */
+    }
+
+    .carrossel-item {
+        min-width: 100%; /* Mostra apenas 1 foto por vez no telemóvel */
+        padding: 5px;
+    }
+
+    .carrossel-item img {
+        height: 250px; /* Reduz a altura das fotos do portfólio no mobile */
+    }
+
+    .tabela-container {
+        padding: 15px; /* Reduz as margens internas da tabela de preços */
+    }
+
+    .item-servico {
+        font-size: 0.9rem; /* Ajusta o texto dos preços para não quebrar linha */
+    }
+
+    .btn-whatsapp {
+        bottom: 20px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+        font-size: 25px; /* Ícone do WhatsApp ligeiramente menor para não tapar conteúdo */
+    }
+}
+
+/* --- SEÇÃO HOME / HERO --- */
+#home {
+    padding-top: 150px;
+    text-align: center;
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo-central {
+   margin-bottom: 30px;
+    max-width: 400px; /* Define o tamanho máximo da área do logótipo */
+    width: 100%;
+    display: flex;
+    justify-content: center; /* Centraliza horizontalmente o conteúdo interno */
+    align-items: center;     /* Centraliza verticalmente o conteúdo interno */
+}
+
+.logo-central img {
+    display: block;
+    max-width: 100%;      /* Garante que a imagem não ultrapassa o tamanho do círculo/contentor */
+    height: auto;         /* Mantém a proporção da imagem para não a distorcer */
+    margin: 0 auto;       /* Força o alinhamento centralizado caso mude de tamanho */
+
+}
+.subtitulo-home {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 20px auto 30px;
+    color: var(--texto-suave);
+    font-weight: 300;
+}
+
+.pagamento-info {
+    background: rgba(233, 188, 224, 0.1);
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    border: 1px solid rgba(233, 188, 224, 0.2);
+}
+
+.pagamento-info i {
+    color: var(--detalhe-dourado);
+    margin-right: 8px;
+}
+
+/* --- TABELA DE VALORES --- */
+.tabela-container {
+    max-width: 700px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.03);
+    border-radius: 8px;
+    padding: 30px;
+    border: 1px solid rgba(233, 188, 224, 0.1);
+}
+
+.item-servico {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 20px;
+}
+
+.item-servico::after {
+    content: " . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .";
+    white-space: nowrap;
+    overflow: hidden;
+    order: 2;
+    flex-grow: 1;
+    color: rgba(255,255,255,0.2);
+    padding: 0 10px;
+}
+
+.nome-servico {
+    order: 1;
+    font-weight: 600;
+}
+
+.preco-servico {
+    order: 3;
+    color: var(--detalhe-dourado);
+    font-weight: 700;
+}
+
+/* --- CARROSSEL --- */
+.carrossel-wrapper {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.carrossel-track {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    width: 100%;
+}
+
+.carrossel-item {
+    min-width: 33.333%;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.carrossel-item img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid rgba(233, 188, 224, 0.3);
+}
+
+.btn-carrossel {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(42, 39, 42, 0.8);
+    border: 1px solid var(--detalhe-dourado);
+    color: var(--detalhe-dourado);
+    font-size: 24px;
+    padding: 12px 16px;
+    cursor: pointer;
+    z-index: 10;
+    transition: 0.3s;
+}
+
+.btn-carrossel:hover {
+    background: var(--detalhe-dourado);
+    color: var(--bg-principal);
+}
+
+.btn-prev { left: 10px; }
+.btn-next { right: 10px; }
+
+/* --- DICAS --- */
+.grid-dicas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.card-dica {
+    background: rgba(255,255,255,0.02);
+    padding: 25px;
+    border-radius: 6px;
+    border-left: 4px solid var(--detalhe-dourado);
+    transition: transform 0.3s;
+}
+
+.card-dica:hover {
+    transform: translateY(-5px);
+}
+
+.card-dica h3 {
+    color: var(--detalhe-dourado);
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+}
+
+/* --- MAPA --- */
+.mapa-container {
+    width: 100%;
+    height: 400px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(233, 188, 224, 0.2);
+}
+
+.mapa-container iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    filter: grayscale(1) invert(0.9) sepia(0.2);
+}
+
+/* --- FOOTER --- */
+footer {
+    background-color: #1f1d1f;
+    text-align: center;
+    padding: 40px 20px;
+    border-top: 1px solid rgba(233, 188, 224, 0.1);
+    font-size: 0.9rem;
+    color: var(--texto-suave);
+}
+
+footer p {
+    margin-bottom: 10px;
+}
+
+/* --- RESPONSIVIDADE (MOBILE) --- */
+@media (max-width: 768px) {
+    .nav-menu { display: none; }
+    .carrossel-item { min-width: 100%; }
+    .destaque-cursivo { font-size: 2.8rem; }
+}
